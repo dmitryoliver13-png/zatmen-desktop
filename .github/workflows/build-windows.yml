@@ -1,4 +1,4 @@
-name: Zatmen Desktop Windows Build
+﻿name: Zatmen Desktop Windows Build
 
 on:
   workflow_dispatch:
@@ -11,12 +11,12 @@ jobs:
     timeout-minutes: 360
 
     steps:
-      - name: Checkout patches
+      - name: Checkout Zatmen patches
         uses: actions/checkout@v4
         with:
           path: zatmen-patches
 
-      - name: Checkout source
+      - name: Checkout OwpenGram source
         uses: actions/checkout@v4
         with:
           repository: owpengram/owpengram-desktop-client
@@ -31,41 +31,43 @@ jobs:
           Copy-Item "zatmen-patches/patches/colors.palette" "source/Telegram/lib_ui/ui/colors.palette" -Force
           Write-Host "Zatmen patches applied"
 
-      - name: Setup MSVC
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: x64
-
-      - name: Prepare dependencies
-        shell: cmd
-        working-directory: source/Telegram
+      - name: Install Inno Setup 6
+        shell: pwsh
         run: |
-          call build\prepare\win.bat silent
+          $found = @(
+            "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
+            "C:\Program Files\Inno Setup 6\ISCC.exe",
+            "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ }
+          if (-not $found) {
+            choco install innosetup -y --no-progress
+          }
+          Write-Host "Inno Setup ready"
 
-      - name: Build Release x64
-        shell: cmd
+      - name: Build with official OwpenGram script
+        shell: pwsh
         working-directory: source
+        env:
+          OWPENGRAM_BUILD: "0"
+          OWPENGRAM_BUILD_MONITOR: "0"
         run: |
-          msbuild Telegram\Telegram.sln /t:Telegram /p:Configuration=Release /p:Platform=x64 /m /nr:false /v:minimal
+          & powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\build-windows.ps1" -Configuration Release -NoMonitor
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Create Zatmen executable
+      - name: Create Zatmen release files
         shell: pwsh
         working-directory: source
         run: |
-          $exe = Get-ChildItem out -Recurse -Filter *.exe | Where-Object { $_.Name -match 'Telegram|OwpenGram' -and $_.Name -notmatch 'Updater|Packer' } | Select-Object -First 1
-          if (-not $exe) { Get-ChildItem out -Recurse -Filter *.exe | Select-Object FullName; throw "Built exe not found" }
-          Copy-Item $exe.FullName "out\Release\Zatmen.exe" -Force
-          Write-Host "Zatmen.exe created from $($exe.FullName)"
-
-      - name: Build installer
-        shell: pwsh
-        working-directory: source
-        run: |
-          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
-          & $iscc "scripts\windows-installer\OwpenGram.iss" "/DExePath=out\Release\Zatmen.exe" "/DMyAppVersion=1.0.0" "/DMyAppLabel=Zatmen"
-          Write-Host "Installer build finished"
-          Get-ChildItem out -Recurse -Filter *setup*.exe | Select-Object FullName
+          $exe = "out\Release\OwpenGram.exe"
+          $setup = "out\Release\OwpenGram-setup-x64.exe"
+          if (-not (Test-Path $exe)) { throw "OwpenGram.exe not found in out\Release" }
+          Copy-Item $exe "out\Release\Zatmen.exe" -Force
+          if (Test-Path $setup) {
+            Copy-Item $setup "out\Release\Zatmen-setup-x64.exe" -Force
+          } else {
+            Write-Host "WARNING: installer not found at $setup"
+          }
+          Get-ChildItem out\Release -Filter *.exe | Select-Object Name, Length
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -73,6 +75,7 @@ jobs:
           name: Zatmen-Build-Windows
           path: |
             source/out/Release/Zatmen.exe
-            source/out/**/*setup*.exe
-          if-no-files-found: warn
+            source/out/Release/Zatmen-setup-x64.exe
+            source/out/Release/OwpenGram-setup-x64.exe
+          if-no-files-found: error
           retention-days: 30
