@@ -31,7 +31,22 @@ jobs:
           Copy-Item "zatmen-patches/patches/branding.h" "source/Telegram/SourceFiles/core/branding.h" -Force
           Copy-Item "zatmen-patches/patches/OwpenGram.iss" "source/scripts/windows-installer/OwpenGram.iss" -Force
           Copy-Item "zatmen-patches/patches/colors.palette" "source/Telegram/lib_ui/ui/colors.palette" -Force
+          $app = "source/Telegram/SourceFiles/core/application.cpp"
+          $c = Get-Content -Path $app -Raw
+          $c = $c.Replace('u"OwpenGram Link"_q', 'u"Zatmen Link"_q')
+          [IO.File]::WriteAllText((Resolve-Path $app).Path, $c, (New-Object System.Text.UTF8Encoding($false)))
+          $ps = "source/scripts/build-windows.ps1"
+          $p = Get-Content -Path $ps -Raw
+          $p = $p.Replace('    if ($process.ExitCode -ne 0) {', "    if (Test-Path `$logFile) { Get-Content -Path `$logFile -Raw | Write-Host }`r`n    if (`$process.ExitCode -ne 0) {")
+          [IO.File]::WriteAllText((Resolve-Path $ps).Path, $p, (New-Object System.Text.UTF8Encoding($false)))
           Write-Host "Zatmen patches applied"
+
+      - name: Cache prepared libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            Libraries/win64
+          key: zatmen-libs-v1-${{ hashFiles('source/Telegram/build/prepare/prepare.py', 'source/Telegram/build/qt_version.py') }}
 
       - name: Relax CMake deprecation errors for CMake 4.x
         shell: pwsh
@@ -79,6 +94,16 @@ jobs:
             Write-Host "WARNING: installer not found at $setup"
           }
           Get-ChildItem out\Release -Filter *.exe | Select-Object Name, Length
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zatmen-Build-Logs
+          path: |
+            source/logs/*.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
