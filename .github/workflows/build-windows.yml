@@ -33,6 +33,15 @@ jobs:
           Copy-Item "zatmen-patches/patches/colors.palette" "source/Telegram/lib_ui/ui/colors.palette" -Force
           Write-Host "Zatmen patches applied"
 
+      - name: Relax CMake deprecation errors for CMake 4.x
+        shell: pwsh
+        run: |
+          $f = "source/cmake/run_cmake.py"
+          $c = Get-Content -Path $f -Raw
+          $c = $c.Replace("'-Werror=dev', '-Werror=deprecated'", "'-Wno-error=dev', '-Wno-error=deprecated'")
+          [IO.File]::WriteAllText((Resolve-Path $f).Path, $c, (New-Object System.Text.UTF8Encoding($false)))
+          Select-String -Path $f -Pattern "Wno-error" | Select-Object -First 1
+
       - name: Install Inno Setup 6
         shell: pwsh
         run: |
