@@ -9,6 +9,8 @@ jobs:
   build_windows:
     runs-on: windows-latest
     timeout-minutes: 360
+    env:
+      SKIP_DUMPSYMS: "1"
 
     steps:
       - name: Checkout Zatmen patches
