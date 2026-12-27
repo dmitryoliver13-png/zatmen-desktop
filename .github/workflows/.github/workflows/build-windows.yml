@@ -1,0 +1,78 @@
+name: Zatmen Desktop Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build_windows:
+    runs-on: windows-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout patches
+        uses: actions/checkout@v4
+        with:
+          path: zatmen-patches
+
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          repository: owpengram/owpengram-desktop-client
+          path: source
+          submodules: recursive
+
+      - name: Apply Zatmen branding
+        shell: pwsh
+        run: |
+          Copy-Item "zatmen-patches/patches/branding.h" "source/Telegram/SourceFiles/core/branding.h" -Force
+          Copy-Item "zatmen-patches/patches/OwpenGram.iss" "source/scripts/windows-installer/OwpenGram.iss" -Force
+          Copy-Item "zatmen-patches/patches/colors.palette" "source/Telegram/lib_ui/ui/colors.palette" -Force
+          Write-Host "Zatmen patches applied"
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Prepare dependencies
+        shell: cmd
+        working-directory: source/Telegram
+        run: |
+          call build\prepare\win.bat silent
+
+      - name: Build Release x64
+        shell: cmd
+        working-directory: source
+        run: |
+          msbuild Telegram\Telegram.sln /t:Telegram /p:Configuration=Release /p:Platform=x64 /m /nr:false /v:minimal
+
+      - name: Create Zatmen executable
+        shell: pwsh
+        working-directory: source
+        run: |
+          $exe = Get-ChildItem out -Recurse -Filter *.exe | Where-Object { $_.Name -match 'Telegram|OwpenGram' -and $_.Name -notmatch 'Updater|Packer' } | Select-Object -First 1
+          if (-not $exe) { Get-ChildItem out -Recurse -Filter *.exe | Select-Object FullName; throw "Built exe not found" }
+          Copy-Item $exe.FullName "out\Release\Zatmen.exe" -Force
+          Write-Host "Zatmen.exe created from $($exe.FullName)"
+
+      - name: Build installer
+        shell: pwsh
+        working-directory: source
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "scripts\windows-installer\OwpenGram.iss" "/DExePath=out\Release\Zatmen.exe" "/DMyAppVersion=1.0.0" "/DMyAppLabel=Zatmen"
+          Write-Host "Installer build finished"
+          Get-ChildItem out -Recurse -Filter *setup*.exe | Select-Object FullName
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zatmen-Build-Windows
+          path: |
+            source/out/Release/Zatmen.exe
+            source/out/**/*setup*.exe
+          if-no-files-found: warn
+          retention-days: 30
