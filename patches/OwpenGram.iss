@@ -22,7 +22,7 @@
 ; messages below.
 
 #ifndef ExePath
-  #error Pass /DExePath=<path to OwpenGram.exe>
+  #error Pass /DExePath=<path to Zatmen.exe>
 #endif
 #ifndef MyAppVersion
   #define MyAppVersion "0.0"
@@ -34,7 +34,7 @@
   #define OutputDir SourcePath
 #endif
 #ifndef OutputName
-  #define OutputName "OwpenGram-setup-x64"
+  #define OutputName "Zatmen-setup-x64"
 #endif
 
 #define MyAppName "Zatmen"
@@ -54,8 +54,8 @@ AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppLabel}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
-AppSupportURL=https://github.com/owpengram/owpengram-desktop-client/issues
-AppUpdatesURL=https://github.com/owpengram/owpengram-desktop-client/releases
+AppSupportURL=https://zatmen.io
+AppUpdatesURL=https://zatmen.io
 VersionInfoVersion={#MyAppVersion}.0.0
 VersionInfoProductName={#MyAppName}
 VersionInfoProductTextVersion={#MyAppLabel}
@@ -99,29 +99,29 @@ Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortugue
 
 [CustomMessages]
 ImportTitle=Your accounts
-ImportDescription=OwpenGram is already used on this computer.
+ImportDescription=An earlier copy of Zatmen is already used on this computer.
 ImportText=Its accounts and settings are in:%n%1%n%nSetup can copy them into the installed app, so you don't have to log in again. The old copy stays as it is; delete it once the installed app works. The media cache is not copied, it downloads again when needed.
 ImportCheck=Copy my accounts and settings
-ImportCloseFirst=Close the running OwpenGram first (tray icon > Quit), then click Next again.
+ImportCloseFirst=Close the running Zatmen first (tray icon > Quit), then click Next again.
 ImportProgress=Copying your accounts and settings...
-ImportFailed=Could not copy your accounts from:%n%1%n%nOwpenGram is installed: log in again, or copy the tdata folder by hand while OwpenGram is closed.
-UninstallDeleteData=Also delete your OwpenGram data (logged-in accounts, settings, cache) in:%n%1%n%nChoose No to keep it: if you install OwpenGram again, you are logged in right away.
+ImportFailed=Could not copy your accounts from:%n%1%n%nZatmen is installed: log in again, or copy the tdata folder by hand while Zatmen is closed.
+UninstallDeleteData=Also delete your Zatmen data (logged-in accounts, settings, cache) in:%n%1%n%nChoose No to keep it: if you install Zatmen again, you are logged in right away.
 ukrainian.ImportTitle=Ваші акаунти
-ukrainian.ImportDescription=На цьому комп'ютері вже є OwpenGram.
+ukrainian.ImportDescription=На цьому комп'ютері вже є попередня копія Zatmen.
 ukrainian.ImportText=Його акаунти й налаштування лежать тут:%n%1%n%nУстановник може скопіювати їх у встановлену програму, щоб не входити знову. Стара копія залишиться як є; видаліть її, коли переконаєтеся, що встановлена програма працює. Кеш медіа не копіюється, він завантажиться знову, коли знадобиться.
 ukrainian.ImportCheck=Скопіювати мої акаунти й налаштування
-ukrainian.ImportCloseFirst=Спершу закрийте запущений OwpenGram (значок у треї > Вийти), потім знову натисніть «Далі».
+ukrainian.ImportCloseFirst=Спершу закрийте запущений Zatmen (значок у треї > Вийти), потім знову натисніть «Далі».
 ukrainian.ImportProgress=Копіюю акаунти й налаштування...
-ukrainian.ImportFailed=Не вдалося скопіювати акаунти з:%n%1%n%nOwpenGram встановлено: увійдіть знову або скопіюйте теку tdata вручну, коли OwpenGram закрито.
-ukrainian.UninstallDeleteData=Видалити також дані OwpenGram (акаунти, налаштування, кеш) у:%n%1%n%nОберіть «Ні», щоб їх зберегти: якщо встановите OwpenGram знову, одразу будете в акаунтах.
+ukrainian.ImportFailed=Не вдалося скопіювати акаунти з:%n%1%n%nZatmen встановлено: увійдіть знову або скопіюйте теку tdata вручну, коли Zatmen закрито.
+ukrainian.UninstallDeleteData=Видалити також дані Zatmen (акаунти, налаштування, кеш) у:%n%1%n%nОберіть «Ні», щоб їх зберегти: якщо встановите Zatmen знову, одразу будете в акаунтах.
 russian.ImportTitle=Ваши аккаунты
-russian.ImportDescription=На этом компьютере уже есть OwpenGram.
+russian.ImportDescription=На этом компьютере уже есть предыдущая копия Zatmen.
 russian.ImportText=Его аккаунты и настройки находятся здесь:%n%1%n%nУстановщик может скопировать их в установленную программу, чтобы не входить заново. Старая копия останется как есть; удалите её, когда убедитесь, что установленная программа работает. Кеш медиа не копируется, он загрузится снова, когда понадобится.
 russian.ImportCheck=Скопировать мои аккаунты и настройки
-russian.ImportCloseFirst=Сначала закройте запущенный OwpenGram (значок в трее > Выход), затем снова нажмите «Далее».
+russian.ImportCloseFirst=Сначала закройте запущенный Zatmen (значок в трее > Выход), затем снова нажмите «Далее».
 russian.ImportProgress=Копирую аккаунты и настройки...
-russian.ImportFailed=Не удалось скопировать аккаунты из:%n%1%n%nOwpenGram установлен: войдите заново или скопируйте папку tdata вручную, когда OwpenGram закрыт.
-russian.UninstallDeleteData=Удалить также данные OwpenGram (аккаунты, настройки, кеш) в:%n%1%n%nВыберите «Нет», чтобы сохранить их: если установите OwpenGram снова, сразу будете в аккаунтах.
+russian.ImportFailed=Не удалось скопировать аккаунты из:%n%1%n%nZatmen установлен: войдите заново или скопируйте папку tdata вручную, когда Zatmen закрыт.
+russian.UninstallDeleteData=Удалить также данные Zatmen (аккаунты, настройки, кеш) в:%n%1%n%nВыберите «Нет», чтобы сохранить их: если установите Zatmen снова, сразу будете в аккаунтах.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -324,10 +324,10 @@ begin
   Named := 'tdesktop.' + Protocol;
   RegWriteStringValue(HKCU, 'Software\Classes\' + Named + '\DefaultIcon', '', Icon);
   RegWriteStringValue(HKCU, 'Software\Classes\' + Named + '\shell\open\command', '', Command);
-  RegWriteStringValue(HKCU, 'Software\OwpengramDesktop\Capabilities', 'ApplicationName', 'OwpenGram Desktop');
-  RegWriteStringValue(HKCU, 'Software\OwpengramDesktop\Capabilities', 'ApplicationDescription', 'OwpenGram Desktop');
-  RegWriteStringValue(HKCU, 'Software\OwpengramDesktop\Capabilities\UrlAssociations', Protocol, Named);
-  RegWriteStringValue(HKCU, 'Software\RegisteredApplications', 'OwpenGram Desktop', 'SOFTWARE\OwpengramDesktop\Capabilities');
+  RegWriteStringValue(HKCU, 'Software\Zatmen\Capabilities', 'ApplicationName', 'Zatmen');
+  RegWriteStringValue(HKCU, 'Software\Zatmen\Capabilities', 'ApplicationDescription', 'Zatmen');
+  RegWriteStringValue(HKCU, 'Software\Zatmen\Capabilities\UrlAssociations', Protocol, Named);
+  RegWriteStringValue(HKCU, 'Software\RegisteredApplications', 'Zatmen', 'SOFTWARE\Zatmen\Capabilities');
   RegWriteStringValue(HKCU, 'Software\Classes\' + Protocol, 'URL Protocol', '');
   RegWriteStringValue(HKCU, 'Software\Classes\' + Protocol, '', 'URL:' + ProtocolName);
   RegWriteStringValue(HKCU, 'Software\Classes\' + Protocol + '\DefaultIcon', '', Icon);
@@ -343,9 +343,9 @@ begin
     if ImportOffered and ImportPage.Values[0] then
       ImportAccounts;
     Exe := ExpandConstant('{app}\{#MyAppExeName}');
-    RegisterUrlScheme('tg', 'OwpenGram Link', Exe);
+    RegisterUrlScheme('tg', 'Zatmen Link', Exe);
     RegisterUrlScheme('tonsite', 'TonSite Link', Exe);
-    RegisterUrlScheme('owpg', 'OwpenGram Link', Exe);
+    RegisterUrlScheme('owpg', 'Zatmen Link', Exe);
     RegisterUrlScheme('ton', 'Ton Link', Exe);
   end;
 end;
@@ -380,9 +380,9 @@ begin
         'Software\Classes\tdesktop.' + Schemes[I]);
       if Schemes[I] = 'owpg' then
       begin
-        RegDeleteKeyIncludingSubkeys(HKCU, 'Software\OwpengramDesktop');
+        RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Zatmen');
         RegDeleteValue(HKCU, 'Software\RegisteredApplications',
-          'OwpenGram Desktop');
+          'Zatmen');
       end;
     end;
   end;
